@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 8.10 D12: cleartext used to be permitted for EVERY domain,
+     although the only real need is the user's own LAN (Home
+     Assistant, PC agent). Now the default is HTTPS-only and
+     cleartext is allowed just for localhost and *.local LAN
+     hostnames. Note: Android cannot express IP ranges here, so a
+     plain-HTTP LAN address typed as a raw IP (e.g. 192.168.1.10)
+     is blocked by the system - use the device's hostname
+     (something.local) or HTTPS for those. Every built-in API
+     endpoint in code is https and always was. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">local</domain>
+    </domain-config>
+</network-security-config>

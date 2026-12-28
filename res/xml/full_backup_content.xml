@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 8.10 D2: pre-Android-12 counterpart of data_extraction_rules.
+     Same exclusion: ultron_store (history, encrypted secrets, PIN
+     material) never leaves the device via Auto Backup. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="ultron_store.xml" />
+</full-backup-content>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 8.10 D2: the manual BackupPolicy already refuses to export
+     secrets, but Android Auto Backup / device transfer ignored it
+     and could carry the whole ultron_store (history, *_enc secrets
+     and the PIN hash+salt) off the device. The store file is
+     therefore excluded from both cloud backup and device transfer
+     (Android 12+ rules). Encrypted secrets would be useless on a
+     new device anyway: the AndroidKeyStore key never travels. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="ultron_store.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="ultron_store.xml" />
+    </device-transfer>
+</data-extraction-rules>

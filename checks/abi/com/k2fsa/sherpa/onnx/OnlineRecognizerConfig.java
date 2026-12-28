@@ -1,0 +1,51 @@
+package com.k2fsa.sherpa.onnx;
+public class OnlineRecognizerConfig {
+public OnlineRecognizerConfig() {}
+public OnlineRecognizerConfig(com.k2fsa.sherpa.onnx.FeatureConfig p0,com.k2fsa.sherpa.onnx.OnlineModelConfig p1,com.k2fsa.sherpa.onnx.OnlineLMConfig p2,com.k2fsa.sherpa.onnx.OnlineCtcFstDecoderConfig p3,com.k2fsa.sherpa.onnx.HomophoneReplacerConfig p4,com.k2fsa.sherpa.onnx.EndpointConfig p5,boolean p6,java.lang.String p7,int p8,java.lang.String p9,float p10,java.lang.String p11,java.lang.String p12,float p13) {}
+public native com.k2fsa.sherpa.onnx.FeatureConfig component1();
+public native java.lang.String component10();
+public native float component11();
+public native java.lang.String component12();
+public native java.lang.String component13();
+public native float component14();
+public native com.k2fsa.sherpa.onnx.OnlineModelConfig component2();
+public native com.k2fsa.sherpa.onnx.OnlineLMConfig component3();
+public native com.k2fsa.sherpa.onnx.OnlineCtcFstDecoderConfig component4();
+public native com.k2fsa.sherpa.onnx.HomophoneReplacerConfig component5();
+public native com.k2fsa.sherpa.onnx.EndpointConfig component6();
+public native boolean component7();
+public native java.lang.String component8();
+public native int component9();
+public native com.k2fsa.sherpa.onnx.OnlineRecognizerConfig copy(com.k2fsa.sherpa.onnx.FeatureConfig p0,com.k2fsa.sherpa.onnx.OnlineModelConfig p1,com.k2fsa.sherpa.onnx.OnlineLMConfig p2,com.k2fsa.sherpa.onnx.OnlineCtcFstDecoderConfig p3,com.k2fsa.sherpa.onnx.HomophoneReplacerConfig p4,com.k2fsa.sherpa.onnx.EndpointConfig p5,boolean p6,java.lang.String p7,int p8,java.lang.String p9,float p10,java.lang.String p11,java.lang.String p12,float p13);
+public native boolean equals(java.lang.Object p0);
+public native float getBlankPenalty();
+public native com.k2fsa.sherpa.onnx.OnlineCtcFstDecoderConfig getCtcFstDecoderConfig();
+public native java.lang.String getDecodingMethod();
+public native boolean getEnableEndpoint();
+public native com.k2fsa.sherpa.onnx.EndpointConfig getEndpointConfig();
+public native com.k2fsa.sherpa.onnx.FeatureConfig getFeatConfig();
+public native java.lang.String getHotwordsFile();
+public native float getHotwordsScore();
+public native com.k2fsa.sherpa.onnx.HomophoneReplacerConfig getHr();
+public native com.k2fsa.sherpa.onnx.OnlineLMConfig getLmConfig();
+public native int getMaxActivePaths();
+public native com.k2fsa.sherpa.onnx.OnlineModelConfig getModelConfig();
+public native java.lang.String getRuleFars();
+public native java.lang.String getRuleFsts();
+public native int hashCode();
+public native void setBlankPenalty(float p0);
+public native void setCtcFstDecoderConfig(com.k2fsa.sherpa.onnx.OnlineCtcFstDecoderConfig p0);
+public native void setDecodingMethod(java.lang.String p0);
+public native void setEnableEndpoint(boolean p0);
+public native void setEndpointConfig(com.k2fsa.sherpa.onnx.EndpointConfig p0);
+public native void setFeatConfig(com.k2fsa.sherpa.onnx.FeatureConfig p0);
+public native void setHotwordsFile(java.lang.String p0);
+public native void setHotwordsScore(float p0);
+public native void setHr(com.k2fsa.sherpa.onnx.HomophoneReplacerConfig p0);
+public native void setLmConfig(com.k2fsa.sherpa.onnx.OnlineLMConfig p0);
+public native void setMaxActivePaths(int p0);
+public native void setModelConfig(com.k2fsa.sherpa.onnx.OnlineModelConfig p0);
+public native void setRuleFars(java.lang.String p0);
+public native void setRuleFsts(java.lang.String p0);
+public native java.lang.String toString();
+}

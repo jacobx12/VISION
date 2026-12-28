@@ -1,0 +1,81 @@
+# VISION — Autonomous Intelligence System
+
+**VISION** is an autonomous AI assistant for Android: a single app with its own identity, memory, voice, tools and the ability to carry out multi-step tasks on its own — understand a request, pick a model and tools, plan the steps, execute them, check the result and hand it back.
+
+> Slovenska verzia: [README-SK.md](README-SK.md)
+
+Current state: **8.12.0** (versionCode 101). The app is under active development. This README describes the state honestly — what works, what is partial and what is only planned.
+
+## The goal
+
+The long-term goal (internally "9.0") is an assistant that can take one complex assignment — for example: research competitors of a local business, propose a brand, build a professional website with photos, a menu and a booking system, verify everything and remember the project — and complete it end to end on its own. The same principle is meant to extend to programming, documents, research, graphics, automation and phone control.
+
+## Architecture
+
+- **CEREBRO** — the central intelligence layer: orchestrator, structured task plans (`AgentPlan`), agent bus, long-term memory (`CerebroMemory`) and a tool registry with per-tool permissions and approval gates.
+- **AI model router** — multiple providers behind one routing layer with a shared pool of verified models, automatic rotation and fallbacks, per-model health history and a circuit breaker (a model that fails repeatedly is benched and re-tested later). Strategy: free services first.
+  - Providers: Google Gemini, OpenRouter, NVIDIA, Groq, Cloudflare Workers AI, OpenAI, Anthropic Claude, a custom OpenAI-compatible endpoint, and a local on-device model.
+- **Modules** — 21 registered internal modules (weather, news, search, files, reminders, device info, connectors and more) with a status/diagnostic report.
+- **Creative Studio** — generates multi-page websites from a business brief: design direction, components, photos, a basic editor, local preview and project storage.
+- **Voice** — speech input and spoken replies, a custom wake word, five voice profiles (pitch/rate presets on top of the system TTS), microphone and speech diagnostics.
+- **Pilot** — phone/app control with per-step verification, behind an accessibility service the user enables explicitly.
+- **PC agent** — control of a computer on the local network from the app.
+- **Security** — API keys are stored encrypted (Android KeyStore, AES-GCM), the app PIN uses PBKDF2 with a lockout, system backup excludes the credential store, and exports are allowlist-based with secret redaction.
+
+## Languages
+
+- **Interface:** Slovak and English — switchable in Settings (*Interface language*: Auto / Slovak / English), independent from the conversation language.
+- **Conversation:** Slovak and English — the assistant detects the language and replies in it; speech recognition and spoken replies follow the chosen language.
+- More languages are a **planned** extension; right now only Slovak and English are actually implemented.
+
+## What works
+
+- Android app with its own blue identity, animated core and a unified Messages screen (voice + text chat).
+- All providers above integrated; every user enters **their own API keys** in the app — there are no keys in this repository.
+- Bulk model verification, a shared pool of verified/enabled models, automatic rotation and fallbacks (including for a manually selected model), unified retry policy (retry only on 429/5xx/timeout, fail-fast on invalid key/quota), and per-model health metrics with a circuit breaker.
+- Structured plan execution in chat: steps are bound to real tool results, each step gets one retry, a second failure stops the run with a truthful message, and progress is shown as a checklist.
+- Long-term fact memory that can be viewed, corrected (a correction replaces the old record, no duplicates) and deleted; conversation context of 20 messages.
+- Weather and news routing for Slovak places (including declined place names and text without diacritics); Slovak news composed from two labelled RSS sources; answers include sources.
+- Creative Studio: website projects from a brief, design system and components, photo handling, basic editor, local preview, saved projects.
+- Module status report for all 21 modules; bug reporting with a redacted crash record (CrashGuard).
+- A Stop button that actually stops the running request; offline ("local only") mode routing.
+
+## What is partial
+
+- **Local on-device model** — models (Qwen2.5 0.5B / 1.5B) download and the offline mode is wired correctly, but a successful on-device run is not yet confirmed on a physical phone.
+- **CEREBRO understanding** — complex intent recognition and fully autonomous tool choice are improving but not reliable yet; the plan still originates from model output, not an independent planner, and a chat run is not resumed after an app restart.
+- **Search** — search with sources exists; content-level comparison of multiple sources and a universal research agent are missing.
+- **Verification** — empty or purely technical replies are retried with another model; a semantic check that an answer actually matches the question is not implemented.
+- **Module manager** — the report checks the registry, permissions and tool counts; it is not a live hardware test of each module.
+- **Voice conversation** — Slovak speech recognition reliability and perfectly smooth, instantly interruptible conversation are still being worked on. The voice profiles are TTS presets; there is no custom neural voice model yet.
+- **Storage** — data still lives in a SharedPreferences JSON store; a safe SQLite migration is designed but deliberately not executed yet.
+- **Creative Studio output quality** — professional-level design, automatic visual QA and advanced editing are in progress.
+
+## Planned
+
+- Storage migration to SQLite (shadow-write plan, no data loss).
+- Model selection by task type and measured quality (chat / code / research / creation).
+- Universal research agent with multi-source comparison.
+- Professional Studio tier: visual QA, drag-and-drop editor, AI image generation, backend/CMS, booking systems, publishing.
+- Advanced memory: cross-conversation context, learning from user corrections, a knowledge graph.
+- More interface and conversation languages.
+- Full end-to-end autonomy (the 9.0 goal above).
+
+## Building
+
+Requirements: JDK 21, Bash, Python 3, Android SDK with `platforms/android-34` and `build-tools/34.0.0`.
+
+```bash
+export ANDROID_TOOLCHAIN_ROOT="$HOME/android-toolchain"   # folder containing sdk/
+bash verify-all.sh
+```
+
+`verify-all.sh` checks dependency hashes, builds the unsigned APK into `build/`, and runs the whole check suite in `checks/` (regression tests, simulated HTTP, model pool/fallback tests, message wiring). Signing is done separately by the key owner; no signing keys are in this repository.
+
+**What is not in this repository:** the third-party dependency binaries (`deps/` — MediaPipe/ML Kit/Kotlin/Guava AARs and JARs) and the pinned runtime payload (`release/dependency-runtime/` — prebuilt `classes2–classes4.dex`, arm64 native libraries and model assets) are not published here because of their size (~225 MB). `DEPENDENCIES.sha256` lists their exact names and hashes; restore them into `deps/` and `release/` to reproduce a full local build. Everything else — application source, resources, checks and build tools — is included.
+
+## Notes
+
+- Automated tests passing does not guarantee behaviour on a physical device; live testing is part of the development loop.
+- This public tree uses the neutral package `sk.vision.assistant`.
+- License: not specified yet.

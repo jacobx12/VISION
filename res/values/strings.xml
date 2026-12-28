@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VISION</string>
+    <string name="sc_voice_short">Hlas</string>
+    <string name="sc_voice_long">Hovoriť s VISION</string>
+    <string name="sc_briefing_short">Briefing</string>
+    <string name="sc_briefing_long">Dve správy — briefing</string>
+    <string name="sc_sentry_short">Sentry</string>
+    <string name="sc_sentry_long">Bezpečnostný prehľad Sentry</string>
+    <string name="accessibility_desc">VISION ovláda iné aplikácie iba na tvoju žiadosť a podľa schváleného plánu: číta viditeľnú obrazovku, kliká, píše a scrolluje iba v povolených aplikáciách. Bankové, platobné a heslové obrazovky vždy odmietne, heslá nikdy nečíta ani nepíše. Počas úlohy svieti tlačidlo STOP.</string>
+</resources>
