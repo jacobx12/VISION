@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VISION — Autonomous Intelligence System</title>
+<style>
+  html, body { margin:0; height:100%; background:#04070f; color:#cfe6ff;
+    font-family:"Segoe UI", system-ui, sans-serif; overflow:hidden; }
+  .wrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+  canvas { width:300px; height:300px; }
+  .name { font-size:34px; letter-spacing:14px; font-weight:600; color:#eaf5ff; margin-left:14px; }
+  .sub { font-size:11px; letter-spacing:4px; color:#5f87b8; }
+  #status { margin-top:16px; font-size:13px; color:#8fb8e8; min-height:18px; }
+  .pulse { animation:p 1.6s ease-in-out infinite; }
+  @keyframes p { 0%,100% { opacity:.45; } 50% { opacity:1; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="core" width="300" height="300"></canvas>
+  <div class="name">VISION</div>
+  <div class="sub">AUTONOMOUS INTELLIGENCE SYSTEM</div>
+  <div id="status" class="pulse">Spúšťa sa jadro… · Starting the core…</div>
+</div>
+<script>
+  // Miniature of the VISION blue particle core while the backend starts.
+  var cv = document.getElementById('core'), ctx = cv.getContext('2d');
+  var P = [];
+  for (var i = 0; i < 340; i++) {
+    var th = Math.random()*Math.PI*2, ph = Math.acos(2*Math.random()-1), r = 62+Math.random()*40;
+    P.push({x:r*Math.sin(ph)*Math.cos(th), y:r*Math.cos(ph)*0.92, z:r*Math.sin(ph)*Math.sin(th),
+            s:Math.random()*1.6+0.6, tw:Math.random()*Math.PI*2});
+  }
+  var angle = 0;
+  function draw(ts){
+    ctx.clearRect(0,0,300,300);
+    angle += 0.004;
+    var cx=150, cy=150, breathe = 1 + Math.sin(ts*0.0012)*0.03;
+    for (var j=0;j<P.length;j++){
+      var p=P[j], x=p.x*Math.cos(angle)-p.z*Math.sin(angle), z=p.x*Math.sin(angle)+p.z*Math.cos(angle);
+      var scale = 240/(240+z), tw = 0.65 + 0.35*Math.sin(ts*0.002 + p.tw);
+      ctx.beginPath();
+      ctx.arc(cx + x*scale*breathe, cy + p.y*scale*breathe, p.s*scale*tw+0.3, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(64,158,255,' + (0.35 + 0.55*tw*scale).toFixed(3) + ')';
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+</script>
+</body>
+</html>

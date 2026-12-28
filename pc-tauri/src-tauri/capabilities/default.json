@@ -1,0 +1,1 @@
+{"$schema":"../gen/schemas/desktop-schema.json","description":"Default permissions for the VISION desktop program. The shell itself needs no extra powers: the backend is started as a plain child process from Rust, and the interface is the local backend page on 127.0.0.1:8770.","identifier":"default","permissions":["core:default"],"windows":["main"]}

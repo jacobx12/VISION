@@ -1,0 +1,27 @@
+VISION PC (Tauri edition)
+Copyright the VISION project contributors.
+
+This product's desktop shell layout (Tauri 2 project structure: main.rs +
+lib.rs, capabilities and bundle configuration) was adapted from the
+OpenUltron desktop application, used under the Apache License, Version 2.0.
+The full license text is in the LICENSE file in this directory.
+
+OpenUltron (Open Ultron)
+Copyright 2026 Nitish (https://github.com/codeWithNitish01)
+
+OpenUltron is itself a derivative work based on OpenJarvis
+(https://github.com/open-jarvis/OpenJarvis), used under the Apache License,
+Version 2.0:
+
+OpenJarvis
+Copyright The OpenJarvis Authors and contributors.
+Developed at Hazy Research and the Scaling Intelligence Lab, Stanford University.
+Paper: "OpenJarvis: Personal AI, On Personal Devices", arXiv:2605.17172.
+
+Everything else in this project — the VISION name and branding, the blue
+particle core interface, the sections (Home / Chat / Studio / Memory /
+Tools / API / Settings), the provider routing and the Python backend — is
+original VISION work and is not part of OpenUltron or OpenJarvis.
+
+VISION is an independent project and is not affiliated with or endorsed by
+the OpenUltron or OpenJarvis authors.

@@ -1,0 +1,1 @@
+{"description":"VISION — Autonomous Intelligence System, desktop program (Tauri 2 shell + local Python backend).","devDependencies":{"@tauri-apps/cli":"^2"},"name":"vision-pc-tauri","private":true,"scripts":{"build":"tauri build","dev":"tauri dev","tauri":"tauri"},"version":"2.0.0"}

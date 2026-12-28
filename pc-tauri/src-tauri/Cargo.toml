@@ -1,0 +1,16 @@
+[package]
+name = "vision-pc"
+version = "2.0.0"
+description = "VISION — Autonomous Intelligence System. Desktop program (Tauri shell + local Python backend)."
+edition = "2021"
+license = "Apache-2.0"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
