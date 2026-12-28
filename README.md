@@ -5,7 +5,7 @@
   <img src="docs/images/logo.svg" alt="VISION logo" width="110">
 </p>
 <p align="center">
-  <img src="https://img.shields.io/badge/version-8.12.0-2687ff" alt="Version 8.12.0">
+  <img src="https://img.shields.io/badge/version-8.13.0-2687ff" alt="Version 8.13.0">
   <img src="https://img.shields.io/badge/Android-API%2026%2B-3ddc84" alt="Android API 26+">
   <img src="https://img.shields.io/badge/checks-passing-36e7ad" alt="Build checks passing">
   <img src="https://img.shields.io/badge/languages-SK%20%7C%20EN-408cff" alt="Languages: Slovak and English">
@@ -18,7 +18,7 @@
 
 > Slovenska verzia: [README-SK.md](README-SK.md)
 
-Current state: **8.12.0** (versionCode 101). The app is under active development. This README describes the state honestly — what works, what is partial and what is only planned.
+Current state: **8.13.0** (versionCode 102). The app is under active development. This README describes the state honestly — what works, what is partial and what is only planned.
 
 ## Screenshots / UI preview
 

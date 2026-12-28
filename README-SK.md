@@ -5,7 +5,7 @@
   <img src="docs/images/logo.svg" alt="Logo VISION" width="110">
 </p>
 <p align="center">
-  <img src="https://img.shields.io/badge/version-8.12.0-2687ff" alt="Verzia 8.12.0">
+  <img src="https://img.shields.io/badge/version-8.13.0-2687ff" alt="Verzia 8.13.0">
   <img src="https://img.shields.io/badge/Android-API%2026%2B-3ddc84" alt="Android API 26+">
   <img src="https://img.shields.io/badge/checks-passing-36e7ad" alt="Kontroly prechádzajú">
   <img src="https://img.shields.io/badge/languages-SK%20%7C%20EN-408cff" alt="Jazyky: slovenčina a angličtina">
@@ -18,7 +18,7 @@
 
 > English version: [README.md](README.md)
 
-Aktuálny stav: **8.12.0** (versionCode 101). Aplikácia je v aktívnom vývoji. Tento text popisuje stav poctivo — čo funguje, čo je čiastočné a čo je len plánované.
+Aktuálny stav: **8.13.0** (versionCode 102). Aplikácia je v aktívnom vývoji. Tento text popisuje stav poctivo — čo funguje, čo je čiastočné a čo je len plánované.
 
 ## Obrázky / náhľad rozhrania
 

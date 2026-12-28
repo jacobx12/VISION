@@ -415,7 +415,15 @@ public final class Ext {
                                 + " to v2.0 (")
                         + Features.total() + L(a, " vylepšení v2.0)", " v2.0 improvements)"))
                 .setMessage(L(a,
-                        "v6.5 — opravná verzia:\n"
+                        "v8.13 — neutrálna verejná verzia:\n"
+                        + "• Prvá verzia verejnej vetvy úplne bez "
+                        + "osobného mena: predvolené meno používateľa "
+                        + "je neutrálne a každý si nastaví vlastné "
+                        + "v Nastaveniach. Obsahuje všetky opravy "
+                        + "z 8.11 a 8.12 (zdravie modelov, "
+                        + "štruktúrovaný plán úloh, zjednotená "
+                        + "pamäť faktov).\n\n"
+                        + "v6.5 — opravná verzia:\n"
                         + "• Verzia 6.5 všade v UI, nástenka tímu sa "
                         + "maže medzi úlohami, Stop zastaví aj tím, "
                         + "per-agent NVIDIA kľúč vidí mozog aj "
@@ -503,7 +511,14 @@ public final class Ext {
                         + "stále nie fotorealistické; rozhovor ešte nie je "
                         + "kontinuálny s prerušovaním; proaktivita a AI volanie "
                         + "nástrojov sú ďalší krok.\n\n",
-                        "v6.5 — fix release:\n"
+                        "v8.13 — neutral public release:\n"
+                        + "• First public-branch release with no "
+                        + "personal name anywhere: the default user "
+                        + "name is neutral and everyone sets their "
+                        + "own in Settings. Includes all the 8.11 "
+                        + "and 8.12 fixes (model health, structured "
+                        + "task plan, unified fact memory).\n\n"
+                        + "v6.5 — fix release:\n"
                         + "• Version 6.5 across the UI, team board "
                         + "cleared between tasks, Stop stops the "
                         + "team too, per-agent NVIDIA keys are seen "
