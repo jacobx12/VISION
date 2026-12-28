@@ -72,7 +72,7 @@ bash verify-all.sh
 
 `verify-all.sh` skontroluje hashe závislostí, zostaví nepodpísanú APK do `build/` a spustí celú sadu kontrol v `checks/` (regresné testy, simulované HTTP, testy poolu a záloh modelov, zapojenie správ). Podpisovanie robí samostatne vlastník kľúča; v tomto repozitári žiadne podpisové kľúče nie sú.
 
-**Čo v tomto repozitári nie je:** binárne závislosti tretích strán (`deps/` — AAR a JAR knižnice MediaPipe/ML Kit/Kotlin/Guava) a pripnutý runtime payload (`release/dependency-runtime/` — vopred zostavené `classes2–classes4.dex`, natívne knižnice pre arm64 a modelové assety) tu nie sú zverejnené pre ich veľkosť (~225 MB). Súbor `DEPENDENCIES.sha256` uvádza ich presné názvy a hashe; na úplné lokálne zostavenie ich treba obnoviť do `deps/` a `release/`. Všetko ostatné — zdrojový kód aplikácie, zdroje, kontroly a nástroje na zostavenie — je súčasťou repozitára.
+**Čo v tomto repozitári nie je:** binárne závislosti tretích strán (`deps/` — AAR a JAR knižnice MediaPipe/ML Kit/Kotlin/Guava) a pripnutý runtime payload (`release/dependency-runtime/` — vopred zostavené `classes2–classes4.dex`, natívne knižnice pre arm64 a modelové assety) tu nie sú zverejnené pre ich veľkosť (~225 MB). Súbor `DEPENDENCIES.sha256` uvádza ich presné názvy a hashe; na úplné lokálne zostavenie ich treba obnoviť do `deps/` a `release/`. Tento prvý verejný snapshot zatiaľ neobsahuje ani malú skupinu binárnych súborov: ikony spúšťača (`res/mipmap-*/ic_launcher.png`), obrázky avatara (`assets/avatar_face_*.webp`), vopred zostavené ABI triedy sherpa-onnx (`extras/abiclasses/`) a `extras/gson-2.10.jar`. Všetko ostatné — zdrojový kód aplikácie, zdroje, kontroly a nástroje na zostavenie — je súčasťou repozitára.
 
 ## Poznámky
 
