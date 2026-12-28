@@ -1,3 +1,17 @@
+<p align="center">
+  <img src="docs/images/banner.svg" alt="VISION — Autonomous Intelligence System" width="100%">
+</p>
+<p align="center">
+  <img src="docs/images/logo.svg" alt="Logo VISION" width="110">
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/version-8.12.0-2687ff" alt="Verzia 8.12.0">
+  <img src="https://img.shields.io/badge/Android-API%2026%2B-3ddc84" alt="Android API 26+">
+  <img src="https://img.shields.io/badge/checks-passing-36e7ad" alt="Kontroly prechádzajú">
+  <img src="https://img.shields.io/badge/languages-SK%20%7C%20EN-408cff" alt="Jazyky: slovenčina a angličtina">
+  <img src="https://img.shields.io/badge/status-active%20development-ffbe5a" alt="Aktívny vývoj">
+</p>
+
 # VISION — Autonomous Intelligence System
 
 **VISION** je autonómny AI asistent pre Android: jedna aplikácia s vlastnou identitou, pamäťou, hlasom, nástrojmi a schopnosťou samostatne vykonávať viackrokové úlohy — pochopiť požiadavku, vybrať model a nástroje, naplánovať kroky, vykonať ich, skontrolovať výsledok a odovzdať ho.
@@ -5,6 +19,20 @@
 > English version: [README.md](README.md)
 
 Aktuálny stav: **8.12.0** (versionCode 101). Aplikácia je v aktívnom vývoji. Tento text popisuje stav poctivo — čo funguje, čo je čiastočné a čo je len plánované.
+
+## Obrázky / náhľad rozhrania
+
+Vektorové náhľady rozhrania nakreslené podľa skutočného rozloženia a farebnej palety aplikácie (tmavá `#040912`, panely `#091321`, modré jadro `#2687ff`) — ilustračné makety, nie snímky z telefónu.
+
+<p align="center">
+  <img src="docs/images/preview-home.svg" alt="Domov — HUD s modrým jadrom" width="240">
+  <img src="docs/images/preview-messages.svg" alt="Správy — jednotný hlasový a textový chat" width="240">
+  <img src="docs/images/preview-api.svg" alt="API — karty poskytovateľov a modelov" width="240">
+</p>
+
+- **Domov** — animované modré jadro, pozdrav podľa dennej doby, stav a report Dve správy.
+- **Správy** — hlas a text v jednej konverzácii, s viditeľným plánom naviazaným na skutočné výsledky nástrojov.
+- **API** — karty poskytovateľov so stavom kľúčov, overením, zdravím modelov a ističom.
 
 ## Cieľ
 

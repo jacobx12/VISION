@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="VISION logo">
+  <defs>
+    <radialGradient id="core" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#9fd0ff"/>
+      <stop offset="35%" stop-color="#408cff"/>
+      <stop offset="75%" stop-color="#2687ff"/>
+      <stop offset="100%" stop-color="#0b3d91"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#408cff"/>
+      <stop offset="100%" stop-color="#36e7ad"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="232" height="232" rx="52" fill="#040912"/>
+  <rect x="4" y="4" width="232" height="232" rx="52" fill="none" stroke="#163952" stroke-width="3"/>
+  <circle cx="120" cy="120" r="86" fill="none" stroke="url(#ring)" stroke-width="5" opacity="0.9"/>
+  <circle cx="120" cy="120" r="70" fill="url(#core)"/>
+  <circle cx="120" cy="120" r="70" fill="none" stroke="#9fd0ff" stroke-width="1.5" opacity="0.5"/>
+  <path d="M84 92 L120 158 L156 92 L138 92 L120 128 L102 92 Z" fill="#040912" opacity="0.92"/>
+  <circle cx="120" cy="104" r="9" fill="#ebf6ff"/>
+  <circle cx="196" cy="64" r="4" fill="#36e7ad"/>
+  <circle cx="46" cy="182" r="3" fill="#408cff"/>
+  <circle cx="188" cy="180" r="3" fill="#408cff"/>
+</svg>

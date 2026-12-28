@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 720" width="380" height="720" role="img" aria-label="VISION UI preview — Messages">
+  <defs>
+    <radialGradient id="core" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#9fd0ff"/>
+      <stop offset="40%" stop-color="#408cff"/>
+      <stop offset="100%" stop-color="#0b3d91"/>
+    </radialGradient>
+  </defs>
+  <rect x="5" y="5" width="370" height="710" rx="42" fill="#040912" stroke="#2d4152" stroke-width="3"/>
+  <rect x="150" y="18" width="80" height="10" rx="5" fill="#0d1d30"/>
+  <text x="34" y="58" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12" fill="#87a0b8">19:42</text>
+  <text x="290" y="58" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12" fill="#87a0b8">5G ▰▰▰▱ 78%</text>
+  <circle cx="48" cy="96" r="17" fill="url(#core)"/>
+  <path d="M39 90 L48 103 L57 90 L53 90 L48 99 L43 90 Z" fill="#040912"/>
+  <text x="76" y="92" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="17" font-weight="600" fill="#ebf6ff">Messages</text>
+  <text x="76" y="112" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="11.5" fill="#36e7ad">Voice + text · model: Auto</text>
+  <rect x="96" y="140" width="254" height="58" rx="16" fill="#0d2f57"/>
+  <text x="112" y="166" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13.5" fill="#ebf6ff">What is the weather tomorrow</text>
+  <text x="112" y="186" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13.5" fill="#ebf6ff">and any news from my region?</text>
+  <rect x="30" y="214" width="272" height="118" rx="16" fill="#091321" stroke="#163952" stroke-width="1.5"/>
+  <text x="46" y="240" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13.5" fill="#ebf6ff">Tomorrow will be mostly sunny, up to 7 °C.</text>
+  <text x="46" y="262" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13.5" fill="#ebf6ff">Regional headlines:</text>
+  <text x="46" y="284" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13.5" fill="#bfd9f2">• Road works finish on the main street</text>
+  <text x="46" y="306" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13.5" fill="#bfd9f2">• Local team wins the weekend match</text>
+  <text x="46" y="326" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="10.5" fill="#87a0b8">Sources: weather service · regional RSS</text>
+  <rect x="30" y="348" width="240" height="86" rx="16" fill="#091321" stroke="#163952" stroke-width="1.5"/>
+  <text x="46" y="372" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#408cff">PLAN</text>
+  <text x="46" y="394" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" fill="#36e7ad">✓ Check the weather</text>
+  <text x="46" y="416" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" fill="#36e7ad">✓ Fetch regional news</text>
+  <text x="46" y="438" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" fill="#ebf6ff"></text>
+  <rect x="150" y="452" width="200" height="44" rx="14" fill="#0d2f57"/>
+  <text x="166" y="479" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13.5" fill="#ebf6ff">Thanks, that is all.</text>
+  <circle cx="190" cy="556" r="34" fill="url(#core)"/>
+  <path d="M176 544 L190 568 L204 544 L197 544 L190 558 L183 544 Z" fill="#040912"/>
+  <text x="190" y="612" text-anchor="middle" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="11.5" fill="#87a0b8">Tap the core to speak</text>
+  <rect x="30" y="586" width="104" height="40" rx="20" fill="#091321" stroke="#163952" stroke-width="1.5"/>
+  <text x="82" y="611" text-anchor="middle" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12" fill="#87a0b8">▣ History</text>
+  <rect x="246" y="586" width="104" height="40" rx="20" fill="#091321" stroke="#163952" stroke-width="1.5"/>
+  <text x="298" y="611" text-anchor="middle" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12" fill="#ff9682">■ Stop</text>
+  <rect x="14" y="640" width="352" height="62" rx="16" fill="#070f1b" stroke="#122a3f" stroke-width="1.5"/>
+  <g font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="9.5" text-anchor="middle">
+    <text x="39" y="682" fill="#87a0b8">Home</text>
+    <text x="89" y="682" fill="#408cff" font-weight="700">Messages</text>
+    <text x="139" y="682" fill="#87a0b8">Studio</text>
+    <text x="190" y="682" fill="#87a0b8">Memory</text>
+    <text x="241" y="682" fill="#87a0b8">Modules</text>
+    <text x="291" y="682" fill="#87a0b8">API</text>
+    <text x="341" y="682" fill="#87a0b8">Settings</text>
+  </g>
+  <g>
+    <circle cx="39" cy="662" r="5" fill="#87a0b8"/>
+    <circle cx="89" cy="662" r="5" fill="#408cff"/>
+    <circle cx="139" cy="662" r="5" fill="#87a0b8"/>
+    <circle cx="190" cy="662" r="5" fill="#87a0b8"/>
+    <circle cx="241" cy="662" r="5" fill="#87a0b8"/>
+    <circle cx="291" cy="662" r="5" fill="#87a0b8"/>
+    <circle cx="341" cy="662" r="5" fill="#87a0b8"/>
+  </g>
+</svg>

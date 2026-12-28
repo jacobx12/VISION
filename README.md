@@ -1,3 +1,17 @@
+<p align="center">
+  <img src="docs/images/banner.svg" alt="VISION — Autonomous Intelligence System" width="100%">
+</p>
+<p align="center">
+  <img src="docs/images/logo.svg" alt="VISION logo" width="110">
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/version-8.12.0-2687ff" alt="Version 8.12.0">
+  <img src="https://img.shields.io/badge/Android-API%2026%2B-3ddc84" alt="Android API 26+">
+  <img src="https://img.shields.io/badge/checks-passing-36e7ad" alt="Build checks passing">
+  <img src="https://img.shields.io/badge/languages-SK%20%7C%20EN-408cff" alt="Languages: Slovak and English">
+  <img src="https://img.shields.io/badge/status-active%20development-ffbe5a" alt="Active development">
+</p>
+
 # VISION — Autonomous Intelligence System
 
 **VISION** is an autonomous AI assistant for Android: a single app with its own identity, memory, voice, tools and the ability to carry out multi-step tasks on its own — understand a request, pick a model and tools, plan the steps, execute them, check the result and hand it back.
@@ -5,6 +19,20 @@
 > Slovenska verzia: [README-SK.md](README-SK.md)
 
 Current state: **8.12.0** (versionCode 101). The app is under active development. This README describes the state honestly — what works, what is partial and what is only planned.
+
+## Screenshots / UI preview
+
+Vector UI previews drawn from the app's actual layout and colour palette (dark `#040912`, panels `#091321`, blue core `#2687ff`) — illustrative mock-ups, not device screenshots.
+
+<p align="center">
+  <img src="docs/images/preview-home.svg" alt="Home — HUD with the blue core" width="240">
+  <img src="docs/images/preview-messages.svg" alt="Messages — unified voice and text chat" width="240">
+  <img src="docs/images/preview-api.svg" alt="API — provider and model cards" width="240">
+</p>
+
+- **Home** — the animated blue core, time-of-day greeting, status and the two-messages report.
+- **Messages** — voice and text in one conversation, with a visible plan checklist bound to real tool results.
+- **API** — provider cards with key state, verification, model health and the circuit breaker.
 
 ## The goal
 
