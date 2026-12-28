@@ -1,0 +1,70 @@
+name: VISION PC (Windows installer)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'pc-tauri/**'
+      - '.github/workflows/vision-pc-windows.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: pc-tauri
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: Setup Rust (stable, MSVC)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build backend sidecar (PyInstaller)
+        shell: cmd
+        run: call backend\build-sidecar-windows.bat
+
+      - name: Install npm dependencies
+        run: npm install
+
+      - name: Build Tauri app and installers
+        run: npm run build
+
+      - name: Upload installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: vision-pc-installers
+          path: |
+            pc-tauri/src-tauri/target/release/bundle/msi/*.msi
+            pc-tauri/src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
+
+      - name: Attach installers to release pc-v2.0
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          files=$(find pc-tauri/src-tauri/target/release/bundle -name '*.msi' -o -name '*.exe')
+          echo "Installers: $files"
+          if [ -z "$files" ]; then echo "No installer files found"; exit 1; fi
+          if ! gh release view pc-v2.0 >/dev/null 2>&1; then
+            gh release create pc-v2.0 \
+              --title "VISION PC 2.0 (Windows)" \
+              --notes "VISION PC desktop app (Tauri) for Windows. Download the .msi or the NSIS .exe installer below and run it. The app runs a local backend on your own PC; your API keys are entered in the app and stay on your computer."
+          fi
+          gh release upload pc-v2.0 $files --clobber
