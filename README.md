@@ -5,7 +5,7 @@
   <img src="docs/images/logo.svg" alt="VISION logo" width="110">
 </p>
 <p align="center">
-  <img src="https://img.shields.io/badge/version-8.25.0-2687ff" alt="Version 8.25.0">
+  <img src="https://img.shields.io/badge/version-8.26.0-2687ff" alt="Version 8.26.0">
   <img src="https://img.shields.io/badge/Android-API%2026%2B-3ddc84" alt="Android API 26+">
   <img src="https://img.shields.io/badge/checks-passing-36e7ad" alt="Build checks passing">
   <img src="https://img.shields.io/badge/languages-EN%20%7C%20SK%20%7C%20CS%20%7C%20DE%20%7C%20PL%20%7C%20HU%20%7C%20ES-408cff" alt="Languages: English, Slovak, Czech, German, Polish, Hungarian, Spanish">
@@ -18,11 +18,11 @@
 
 > Slovenska verzia: [README-SK.md](README-SK.md)
 
-Current state: **8.25.0** (versionCode 114). The app is under active development. This README describes the state honestly — what works, what is partial and what is only planned.
+Current state: **8.26.0** (versionCode 115). The app is under active development. This README describes the state honestly — what works, what is partial and what is only planned.
 
 ## Download
 
-The latest phone build is attached to the [v8.25.0 release](https://github.com/jacobx12/VISION/releases/tag/v8.25.0): `VISION-8.25.0.apk` (46,572,767 bytes, SHA-256 `a33e97bd237389afd27033380e365f1a5ac6230a5cb644194da29e92f377b807`). It is the author's device build (package `sk.jakub.vision`, signed with the project key, installs as the current app); the source tree in this repository uses the neutral package `sk.vision.assistant`.
+The latest phone build is attached to the [v8.26.0 release](https://github.com/jacobx12/VISION/releases/tag/v8.26.0): `VISION-8.26.0.apk` (46,580,959 bytes, SHA-256 `2ac079ad9bf2e8e7cb91326e79f737a05b79d1ee4b7fff92bb9f4f8c88f6a3af`). It is the author's device build (package `sk.jakub.vision`, signed with the project key, installs as the current app); the source tree in this repository uses the neutral package `sk.vision.assistant`.
 
 ## Screenshots / UI preview
 
