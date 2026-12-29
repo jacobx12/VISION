@@ -56,16 +56,18 @@ jobs:
 
           **About this APK:** this is the current phone build (Android package sk.jakub.vision), signed with the project key, and it installs as the current VISION app, keeping existing data on update. The public source tree in this repository uses the neutral package name sk.vision.assistant; the attached APK is the author's own device build.
 
-          **New in 8.27.0 — news by topic, and a blocker hunt:**
+          **New in 8.28.0 — the core logic rebuilt around the brain:**
 
-          - News requests now respect the topic: "news from the USA", "what's new in Cuba", "sports news" (and equivalents in all 7 languages) are answered by a web search for current news about that topic, with headlines and sources in the conversation and aloud. Slovak RSS headlines are only for a bare news request with no topic; Slovakia itself counts as home, never as a topic. When a topic search finds nothing, the app says so honestly and only then shows Slovak headlines clearly labelled as the fallback — no silent swap.
-          - Routing traps fixed by the expanded test: an explicit "open sports news" opens the section again (it was eaten by the what's-new matcher), "news from the world" now really searches world news, and mixed requests ("news and weather", "translate the news") route correctly.
-          - Blocker hunt — every information source the app depends on was live-tested: DuckDuckGo is removed from the search ladder entirely (bot-CAPTCHA page, zero results, and it cost up to 12 s on every failed search); the fallback is now Bing's RSS format. The currency source Frankfurter moved to its direct API address (the old host only redirects). If all news feeds fail, headlines fall back to a web search with real sources instead of ending the answer, and the per-feed timeout is raised.
-          - The routing test suite grew from 147 to 222 realistic questions and commands in all 7 languages; it runs in the build check suite.
+          - Information requests (topic news, web search, research) no longer run through keyword routes that dumped raw search output into the chat. They now go through a model-driven agent loop: the selected brain gets tools (web search, page reading, news headlines, weather, currency), searches, opens and reads the promising pages, and answers in prose in the set language, naming sources by site name only. Raw link lists are gone for good — a final safety pass strips any URL from the answer.
+          - Search quality rules in the tool layer: login, account, store, mail, banking and insurance portals and bare index pages are filtered out before the model sees the results (unless you explicitly asked for that service); for a foreign topic the search also runs in English and merges; news domains are preferred for news questions.
+          - If nothing verifiable is found, the answer is one honest sentence — no filler, no invented headlines.
+          - Bare "news" keeps the Slovak RSS headlines (tap opens the article); explicit commands ("open news", panels) and trivial local facts (time, date, calculations) keep their fast paths. In conversation mode, a running search no longer counts as silence that ends the conversation.
+          - The routing test suite grew to 249 cases and a new search-quality suite (54 checks, built from a real failure recording) guards the filter; both run in the build checks.
 
-          **Also arrived in 8.20–8.26 (since the v8.19.0 release):**
+          **Also arrived in 8.20–8.27 (since the v8.19.0 release):**
 
           - Smart Brain (8.25): VISION tests its own models in the background (availability, speed, real text answers) across every provider with a key, Auto routing picks the best currently live model across all providers, with invisible mid-conversation fallback, a visible active-brain status and a model ranking.
+          - News by topic (8.27): a news request naming a topic is answered by a web search about that topic; the search ladder lost the dead DuckDuckGo endpoint and the currency source moved to its direct API address.
           - Conversation-first routing (8.26): news and questions are answered in the conversation instead of jumping to sections; web search moved from the dead DuckDuckGo endpoint to Bing.
           - Full Hungarian (8.20) and Spanish (8.21) localization — 7 complete languages: English, Slovak, Czech, German, Polish, Hungarian and Spanish.
           - Full-project language audit (8.22): 682 strings that bypassed the translation system were moved into it; a coverage test now fails the build if a user-visible string is left untranslated.
