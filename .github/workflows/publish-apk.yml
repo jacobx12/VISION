@@ -56,17 +56,19 @@ jobs:
 
           **About this APK:** this is the current phone build (Android package sk.jakub.vision), signed with the project key, and it installs as the current VISION app, keeping existing data on update. The public source tree in this repository uses the neutral package name sk.vision.assistant; the attached APK is the author's own device build.
 
-          **New in 8.28.0 — the core logic rebuilt around the brain:**
+          **New in 8.29.0 — five live failures found and fixed:**
 
-          - Information requests (topic news, web search, research) no longer run through keyword routes that dumped raw search output into the chat. They now go through a model-driven agent loop: the selected brain gets tools (web search, page reading, news headlines, weather, currency), searches, opens and reads the promising pages, and answers in prose in the set language, naming sources by site name only. Raw link lists are gone for good — a final safety pass strips any URL from the answer.
-          - Search quality rules in the tool layer: login, account, store, mail, banking and insurance portals and bare index pages are filtered out before the model sees the results (unless you explicitly asked for that service); for a foreign topic the search also runs in English and merges; news domains are preferred for news questions.
-          - If nothing verifiable is found, the answer is one honest sentence — no filler, no invented headlines.
-          - Bare "news" keeps the Slovak RSS headlines (tap opens the article); explicit commands ("open news", panels) and trivial local facts (time, date, calculations) keep their fast paths. In conversation mode, a running search no longer counts as silence that ends the conversation.
-          - The routing test suite grew to 249 cases and a new search-quality suite (54 checks, built from a real failure recording) guards the filter; both run in the build checks.
+          - The old topic-news dump is gone from the code: a news request with a topic now always goes through the agent loop; the "News · X" raw-link formatter no longer exists. Bare "news" still gives Slovak RSS headlines.
+          - The app searches first: in research mode the app itself runs the web search (junk-filtered, bilingual for foreign topics) and hands the results to the model, which summarises them — the model no longer asks "shall I search?" and a slow model can no longer leave the question unanswered, because a step timeout or an empty answer now advances to the next verified model in the Smart Brain order.
+          - Root cause of the timeouts found: the chat path allowed only a 9-second read timeout and a 20-second route deadline, far too little for reasoning models. Research now allows 45 s per step and 300 s per route, with a big-token retry for empty reasoning answers and a trimmed per-step context.
+          - The help/command listing now appears only on an explicit help request — "what do you know about Trump" is answered as a question, not with a command list.
+          - Follow-ups work on the last results ("read something about it" opens and summarises the top article), and topic extraction is now tolerant of speech-recognition garbling (trampovi/trnakovi → Donald Trump, fillers removed). Speech recognition quality itself remains a separate backlog item.
+          - Verified live from the build side: the NVIDIA models used (Nano Omni, Super VL, Ultra 550B) answer in 1–6 s and speak the tool protocol correctly — the faults were inside the app, and that is where they were fixed. Test suites grew to 287 routing cases plus a 39-case research-flow suite; all build checks pass.
 
-          **Also arrived in 8.20–8.27 (since the v8.19.0 release):**
+          **Also arrived in 8.20–8.28 (since the v8.19.0 release):**
 
           - Smart Brain (8.25): VISION tests its own models in the background (availability, speed, real text answers) across every provider with a key, Auto routing picks the best currently live model across all providers, with invisible mid-conversation fallback, a visible active-brain status and a model ranking.
+          - Agent-loop core (8.28): information requests are handled by the model with search/read tools, junk results filtered, prose answers with named sources.
           - News by topic (8.27): a news request naming a topic is answered by a web search about that topic; the search ladder lost the dead DuckDuckGo endpoint and the currency source moved to its direct API address.
           - Conversation-first routing (8.26): news and questions are answered in the conversation instead of jumping to sections; web search moved from the dead DuckDuckGo endpoint to Bing.
           - Full Hungarian (8.20) and Spanish (8.21) localization — 7 complete languages: English, Slovak, Czech, German, Polish, Hungarian and Spanish.
