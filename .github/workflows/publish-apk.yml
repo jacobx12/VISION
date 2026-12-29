@@ -56,17 +56,17 @@ jobs:
 
           **About this APK:** this is the current phone build (Android package sk.jakub.vision), signed with the project key, and it installs as the current VISION app, keeping existing data on update. The public source tree in this repository uses the neutral package name sk.vision.assistant; the attached APK is the author's own device build.
 
-          **New in 8.26.0 — conversation first, no more throwing you around:**
+          **New in 8.27.0 — news by topic, and a blocker hunt:**
 
-          - Asking for news ("news", "what's new in Slovakia" and equivalents in all 7 languages) now loads real headlines into the conversation and reads them aloud in place. It no longer jumps to a news section, no longer opens the Two Messages report, and no longer shows the app changelog — the changelog appears only when you explicitly ask what is new in the app / in this version. The News chip in chat reads headlines in place too; the news section opens only on an explicit "open news".
-          - Questions are no longer mistaken for navigation: asking why something in Settings, routines, plugins, connections or the Pilot does not work stays a question and gets an answer in chat. Panels open only when named as a command or with "open ...".
-          - "How much did I spend" and "what is missing" answer in chat instead of opening a panel, and web search no longer steals local tools (weather, time, date, calculations).
-          - Web search backend fixed: the old DuckDuckGo endpoint now returns only a bot-check page, so every search ended without sources. Bing is the new primary backend (verified live), DuckDuckGo stays as fallback. Weather (Open-Meteo) verified working.
-          - A new routing test with 147 realistic questions and commands in all 7 languages guards this behaviour and runs in the build check suite.
+          - News requests now respect the topic: "news from the USA", "what's new in Cuba", "sports news" (and equivalents in all 7 languages) are answered by a web search for current news about that topic, with headlines and sources in the conversation and aloud. Slovak RSS headlines are only for a bare news request with no topic; Slovakia itself counts as home, never as a topic. When a topic search finds nothing, the app says so honestly and only then shows Slovak headlines clearly labelled as the fallback — no silent swap.
+          - Routing traps fixed by the expanded test: an explicit "open sports news" opens the section again (it was eaten by the what's-new matcher), "news from the world" now really searches world news, and mixed requests ("news and weather", "translate the news") route correctly.
+          - Blocker hunt — every information source the app depends on was live-tested: DuckDuckGo is removed from the search ladder entirely (bot-CAPTCHA page, zero results, and it cost up to 12 s on every failed search); the fallback is now Bing's RSS format. The currency source Frankfurter moved to its direct API address (the old host only redirects). If all news feeds fail, headlines fall back to a web search with real sources instead of ending the answer, and the per-feed timeout is raised.
+          - The routing test suite grew from 147 to 222 realistic questions and commands in all 7 languages; it runs in the build check suite.
 
-          **Also arrived in 8.20–8.25 (since the v8.19.0 release):**
+          **Also arrived in 8.20–8.26 (since the v8.19.0 release):**
 
           - Smart Brain (8.25): VISION tests its own models in the background (availability, speed, real text answers) across every provider with a key, Auto routing picks the best currently live model across all providers, with invisible mid-conversation fallback, a visible active-brain status and a model ranking.
+          - Conversation-first routing (8.26): news and questions are answered in the conversation instead of jumping to sections; web search moved from the dead DuckDuckGo endpoint to Bing.
           - Full Hungarian (8.20) and Spanish (8.21) localization — 7 complete languages: English, Slovak, Czech, German, Polish, Hungarian and Spanish.
           - Full-project language audit (8.22): 682 strings that bypassed the translation system were moved into it; a coverage test now fails the build if a user-visible string is left untranslated.
           - NVIDIA full catalog (8.23): the model list is replaced by the live catalog from the NVIDIA API (33 models for the current key), each labelled by type with a per-model state; dead models (HTTP 404/410) never enter Auto rotation.
