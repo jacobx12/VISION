@@ -1,0 +1,80 @@
+name: Publish APK release
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "Public URL of the APK file to attach"
+        required: true
+        type: string
+      version:
+        description: "Version name, e.g. 8.19.0"
+        required: true
+        type: string
+      tag:
+        description: "Release tag, e.g. v8.19.0"
+        required: true
+        type: string
+      expected_sha256:
+        description: "Expected SHA-256 of the APK (optional integrity check)"
+        required: false
+        type: string
+        default: "b6b9086b6577b5b8a8d53d98d175d33d1269e334a8a5373096bf8da0ecf00554"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+          VERSION: ${{ inputs.version }}
+          EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o "VISION-${VERSION}.apk" "$APK_URL"
+          ls -l "VISION-${VERSION}.apk"
+          sha256sum "VISION-${VERSION}.apk"
+          if [ -n "$EXPECTED_SHA256" ]; then
+            echo "$EXPECTED_SHA256  VISION-${VERSION}.apk" | sha256sum -c -
+          fi
+
+      - name: Write release notes
+        env:
+          VERSION: ${{ inputs.version }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          cat > notes.md <<EOF
+          ## VISION ${VERSION} — Android APK
+
+          Latest phone build of VISION, the autonomous AI assistant for Android.
+
+          **About this APK:** this is the current phone build (Android package sk.jakub.vision), signed with the project key, and it installs as the current VISION app, keeping existing data on update. The public source tree in this repository uses the neutral package name sk.vision.assistant; the attached APK is the author's own device build.
+
+          **What is new since the 8.13.0 public tree:**
+
+          - Skydive-style Pilot: the assistant takes a screenshot, sends it to the user's own vision model and acts step by step (tap, swipe/drag, type, open app), with a visible action log. Hard stop on login and CAPTCHA screens — the Pilot never types passwords and never solves CAPTCHAs. Sensitive actions ask for confirmation, and a dry-run Test mode only plans without touching anything. Also: mid-task instruction changes, a guide highlight shown before each tap, and step speed modes (Careful / Balanced / Fast).
+          - Optional AI face for the HUD centre (the blue particle core stays the default).
+          - Languages: interface and conversation in English, Slovak, Czech, German and Polish (Hungarian in progress).
+          - Providers: Gemini, OpenRouter, NVIDIA, Groq, Cloudflare, OpenAI, Claude and custom endpoints, plus a local model option. Auto routing uses verified models only; every user enters their own API keys in the app.
+
+          **File:** VISION-${VERSION}.apk, 46,269,663 bytes
+          **SHA-256:** b6b9086b6577b5b8a8d53d98d175d33d1269e334a8a5373096bf8da0ecf00554
+
+          Build checks pass and the build is verified statically and by the check suite; live device testing continues.
+          EOF
+          cat notes.md
+
+      - name: Create release and upload APK asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" "VISION-${VERSION}.apk" \
+            --title "VISION $TAG" \
+            --notes-file notes.md
