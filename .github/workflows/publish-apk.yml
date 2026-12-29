@@ -56,21 +56,23 @@ jobs:
 
           **About this APK:** this is the current phone build (Android package sk.jakub.vision), signed with the project key, and it installs as the current VISION app, keeping existing data on update. The public source tree in this repository uses the neutral package name sk.vision.assistant; the attached APK is the author's own device build.
 
-          **New in 8.25.0 — Smart Brain:**
+          **New in 8.26.0 — conversation first, no more throwing you around:**
 
-          - VISION now tests its own models in the background: availability, answer speed and whether a model really returns text are measured across every provider the user has a key for.
-          - Auto routing picks the best currently live model across all providers, not just inside one provider pool, and orders models by measured success and speed.
-          - Invisible fallback during a conversation: when the active model fails, times out or answers empty, the next model in line takes over without the user having to do anything.
-          - The active brain is visible: the HUD/chat and the AI overview show which model and provider VISION is thinking with, plus a model ranking by score.
+          - Asking for news ("news", "what's new in Slovakia" and equivalents in all 7 languages) now loads real headlines into the conversation and reads them aloud in place. It no longer jumps to a news section, no longer opens the Two Messages report, and no longer shows the app changelog — the changelog appears only when you explicitly ask what is new in the app / in this version. The News chip in chat reads headlines in place too; the news section opens only on an explicit "open news".
+          - Questions are no longer mistaken for navigation: asking why something in Settings, routines, plugins, connections or the Pilot does not work stays a question and gets an answer in chat. Panels open only when named as a command or with "open ...".
+          - "How much did I spend" and "what is missing" answer in chat instead of opening a panel, and web search no longer steals local tools (weather, time, date, calculations).
+          - Web search backend fixed: the old DuckDuckGo endpoint now returns only a bot-check page, so every search ended without sources. Bing is the new primary backend (verified live), DuckDuckGo stays as fallback. Weather (Open-Meteo) verified working.
+          - A new routing test with 147 realistic questions and commands in all 7 languages guards this behaviour and runs in the build check suite.
 
-          **Also arrived in 8.20–8.24 (since the v8.19.0 release):**
+          **Also arrived in 8.20–8.25 (since the v8.19.0 release):**
 
-          - Full Hungarian (8.20) and Spanish (8.21) localization — the app now ships 7 complete languages: English, Slovak, Czech, German, Polish, Hungarian and Spanish.
-          - Full-project language audit (8.22): 682 strings that bypassed the translation system were moved into it, and a coverage test now fails the build if a user-visible string is left untranslated.
-          - NVIDIA full catalog (8.23): the model list is replaced by the live catalog from the NVIDIA API (33 models for the current key), each model labelled by type with a per-model state and a summary on the card; dead models (HTTP 404/410) never enter Auto rotation.
-          - News (8.23): headlines without raw URLs, tap a headline to open the article, and the voice command for news reads the headlines aloud in place instead of navigating away.
-          - Conversation mode (8.23): a continuous voice conversation — listen, answer aloud, listen again — with barge-in interruption, an always-on microphone with its own new icon next to the classic mic button, and Google Gemini voices to choose from in Settings.
-          - Honest model verification (8.24): a model is marked verified only when it returns a real text answer (empty answers get one retry with a bigger token budget, then an honest "answers empty" state outside Auto), response times are shown with a "slow" mark, HTTP 429 is a temporary "overloaded" state instead of a failure, and the reply-language instruction is pinned for Slovak and English too.
+          - Smart Brain (8.25): VISION tests its own models in the background (availability, speed, real text answers) across every provider with a key, Auto routing picks the best currently live model across all providers, with invisible mid-conversation fallback, a visible active-brain status and a model ranking.
+          - Full Hungarian (8.20) and Spanish (8.21) localization — 7 complete languages: English, Slovak, Czech, German, Polish, Hungarian and Spanish.
+          - Full-project language audit (8.22): 682 strings that bypassed the translation system were moved into it; a coverage test now fails the build if a user-visible string is left untranslated.
+          - NVIDIA full catalog (8.23): the model list is replaced by the live catalog from the NVIDIA API (33 models for the current key), each labelled by type with a per-model state; dead models (HTTP 404/410) never enter Auto rotation.
+          - News (8.23): headlines without raw URLs, tap a headline to open the article.
+          - Conversation mode (8.23): a continuous voice conversation — listen, answer aloud, listen again — with barge-in interruption, an always-on microphone with its own icon next to the classic mic button, and Google Gemini voices in Settings.
+          - Honest model verification (8.24): a model is verified only when it returns a real text answer (empty answers get one retry, then an honest "answers empty" state outside Auto), response times are shown with a "slow" mark, HTTP 429 is a temporary "overloaded" state, and the reply-language instruction is pinned for Slovak and English too.
 
           **Carried over from earlier releases:**
 
