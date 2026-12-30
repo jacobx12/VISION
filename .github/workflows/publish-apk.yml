@@ -56,16 +56,16 @@ jobs:
 
           **About this APK:** this is the current phone build (Android package sk.jakub.vision), signed with the project key, and it installs as the current VISION app, keeping existing data on update. The public source tree in this repository uses the neutral package name sk.vision.assistant; the attached APK is the author's own device build.
 
-          **New in 8.29.0 — five live failures found and fixed:**
+          **New in 8.30.0 — the core cleaned to one pipeline, like the web version:**
 
-          - The old topic-news dump is gone from the code: a news request with a topic now always goes through the agent loop; the "News · X" raw-link formatter no longer exists. Bare "news" still gives Slovak RSS headlines.
-          - The app searches first: in research mode the app itself runs the web search (junk-filtered, bilingual for foreign topics) and hands the results to the model, which summarises them — the model no longer asks "shall I search?" and a slow model can no longer leave the question unanswered, because a step timeout or an empty answer now advances to the next verified model in the Smart Brain order.
-          - Root cause of the timeouts found: the chat path allowed only a 9-second read timeout and a 20-second route deadline, far too little for reasoning models. Research now allows 45 s per step and 300 s per route, with a big-token retry for empty reasoning answers and a trimmed per-step context.
-          - The help/command listing now appears only on an explicit help request — "what do you know about Trump" is answered as a question, not with a command list.
-          - Follow-ups work on the last results ("read something about it" opens and summarises the top article), and topic extraction is now tolerant of speech-recognition garbling (trampovi/trnakovi → Donald Trump, fillers removed). Speech recognition quality itself remains a separate backlog item.
-          - Verified live from the build side: the NVIDIA models used (Nano Omni, Super VL, Ultra 550B) answer in 1–6 s and speak the tool protocol correctly — the faults were inside the app, and that is where they were fixed. Test suites grew to 287 routing cases plus a 39-case research-flow suite; all build checks pass.
+          - One way only: a chat or information request now always runs the same simple pipeline — the app searches first (junk-filtered, bilingual, with today's date), hands the results to the model, and the model answers in prose with sources named. The competing legacy paths that could answer outside this pipeline (a separate function-calling research entry, a research bypass that accepted raw replies as finished answers, a split reply classifier) were removed from the code, not just bypassed.
+          - Tool calls in any format the models actually use — TOOL lines, JSON objects, bracket lines — are executed, never shown. A final-answer guard blocks raw tool calls and plan narration ("searching, please wait…") from ever reaching the chat; such a reply now counts as an empty step and the ladder moves to the next verified model instead of giving up.
+          - The model's searches now carry the current date, ending the stale-year (2024/2025) queries.
+          - The module question answered in code: the local-module layer itself never gated research, but two real gates were found and removed — a switched-off "network" module used to refuse every research request and bare headlines, and a switched-off "queue" module refused the explicit research command. Core research no longer depends on optional modules.
+          - Custom ("private") provider entries now run through the same pipeline, ladder and timeouts as the built-in providers.
+          - The look, sections and features are unchanged — this release cleans the inside only. Verified against the owner's real models from the build side: fed the app's own search results, Ultra 550B summarised cleanly in Slovak in ~4 s, and Super VL answered correctly once given the reasoning-token budget the app now applies. Test suites: 287 routing, 73 research-flow (including the exact reported failure shapes), 54 search-quality; all build checks pass.
 
-          **Also arrived in 8.20–8.28 (since the v8.19.0 release):**
+          **Also arrived in 8.20–8.29 (since the v8.19.0 release):**
 
           - Smart Brain (8.25): VISION tests its own models in the background (availability, speed, real text answers) across every provider with a key, Auto routing picks the best currently live model across all providers, with invisible mid-conversation fallback, a visible active-brain status and a model ranking.
           - Agent-loop core (8.28): information requests are handled by the model with search/read tools, junk results filtered, prose answers with named sources.
